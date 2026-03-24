@@ -7,6 +7,8 @@ const HorSlider = ({ product, home }) => {
     const { img, title, sellPrice, mrp, discount, brand, category, rating } =
         product;
 
+
+
     // Destructure wishlist context methods and state
     const { toggleItemWishList, list } = useWishList();
 

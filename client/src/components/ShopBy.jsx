@@ -32,6 +32,18 @@ const ShopBy = ({ filter, title }) => {
     };
   }, []);
 
+  // console.log( `${import.meta.env.VITE_BASE_URL}/api/filter/${filter}`,{products});
+           const data = [
+    { _id: 1, discount:10,img: "/GenInfo/adidas.jpg", title: "Adidas", to: "/search/adidas" },
+    { _id: 2, discount:10,img: "/GenInfo/nike.png", title: "Nike", to: "/search/nike" },
+    { _id: 3, discount:10,img: "/GenInfo/skechers.jpg", title: "Skechers", to: "/search/skechers" },
+    { _id: 4, discount:10,img: "/GenInfo/puma.jpg", title: "Puma", to: "/search/puma" },
+    { _id: 1, discount:10,img: "/GenInfo/adidas.jpg", title: "Adidas", to: "/search/adidas" },
+    { _id: 2, discount:10,img: "/GenInfo/nike.png", title: "Nike", to: "/search/nike" },
+    { _id: 3, discount:10,img: "/GenInfo/skechers.jpg", title: "Skechers", to: "/search/skechers" },
+    { _id: 4, discount:10,img: "/GenInfo/puma.jpg", title: "Puma", to: "/search/puma" },
+  ];
+
   return (
     <>
       <div className="mt-10 mb-2 text-2xl">{title}</div>
@@ -41,7 +53,7 @@ const ShopBy = ({ filter, title }) => {
 
         <div className="flex flex-nowrap space-x-4">
           {/* Ensure products is always an array */}
-          {(Array.isArray(products) ? products : []).map((elem) => (
+          {(Array.isArray(products).length>0 ? products : [...data]).map((elem) => (
             <HorSlider
               product={elem}
               key={elem._id || elem.id} // fallback if _id is missing
